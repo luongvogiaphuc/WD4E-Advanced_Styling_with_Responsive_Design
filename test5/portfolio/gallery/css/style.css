@@ -1,0 +1,120 @@
+/* ---------- Mobile-first base styles (no media query) ---------- */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #dedede;
+    color: #000;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 10px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 32px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+a {
+    color: #000;
+    text-decoration: underline;
+}
+
+/* One column, 10px gap between rows and columns */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+figure {
+    margin: 0;
+    padding: 10px;
+    background-color: #fff;
+    border: 3px solid #bbb;
+    color: #000;
+    text-align: center;
+}
+
+figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+figcaption {
+    margin-top: 8px;
+    font-size: 20px;
+}
+
+footer {
+    display: flex;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+/* ---------- Tablet: 772px and up ---------- */
+@media (min-width: 772px) {
+    .grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    figure img {
+        border-radius: 50%;
+    }
+
+    /* Last figure fills both columns */
+    figure:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ---------- Desktop: 992px and up ---------- */
+@media (min-width: 992px) {
+    .grid {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    figure img {
+        border-radius: 0;
+    }
+
+    /* Last figure goes back to one cell */
+    figure:last-child {
+        grid-column: auto;
+    }
+}
+
+/* ---------- Reduced motion: remove smooth scrolling ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* ---------- Dark colour scheme ---------- */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #1c1c1c;
+        color: #f2f2f2;
+    }
+
+    a {
+        color: #ffe066;
+    }
+
+    figure {
+        background-color: #2b2b2b;
+        color: #ffe066;
+        border-color: #000;
+    }
+}

@@ -1,0 +1,249 @@
+/* ---------- Colour tokens (light by default) ---------- */
+:root {
+    --bg: #f4f6f9;
+    --text: #1a1a1a;
+    --surface: #ffffff;
+    --border: #cfd6df;
+    --accent: #0b4fb3;
+    --header-bg: #0f2a4a;
+    --header-text: #ffffff;
+    --button-text: #ffffff;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* ---------- Mobile-first base ---------- */
+body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+.skip-link {
+    position: absolute;
+    left: 10px;
+    top: -60px;
+    padding: 8px 14px;
+    background: #fff;
+    color: #000;
+    border: 2px solid #000;
+    z-index: 20;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+a {
+    color: var(--accent);
+}
+
+a:focus-visible {
+    outline: 3px solid #ffbf47;
+    outline-offset: 2px;
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 12px;
+    background-color: var(--header-bg);
+    color: var(--header-text);
+}
+
+.brand {
+    margin: 0;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.site-header ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-header a {
+    display: inline-block;
+    padding: 6px 4px;
+    color: var(--header-text);
+    text-decoration: none;
+}
+
+.site-header a:hover {
+    text-decoration: underline;
+}
+
+main {
+    padding: 0 16px;
+}
+
+section {
+    padding: 32px 0;
+}
+
+h1, h2, h3 {
+    line-height: 1.25;
+}
+
+h2 {
+    font-size: 26px;
+    border-bottom: 3px solid var(--accent);
+    display: inline-block;
+    padding-bottom: 4px;
+}
+
+.hero {
+    text-align: center;
+    padding-top: 40px;
+}
+
+.hero h1 {
+    margin: 16px 0 6px;
+    font-size: 32px;
+}
+
+.tagline {
+    font-size: 18px;
+    margin-top: 0;
+}
+
+.avatar {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background-color: var(--header-bg);
+    color: var(--header-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 44px;
+    font-weight: bold;
+}
+
+.button {
+    display: inline-block;
+    padding: 12px 22px;
+    background-color: var(--accent);
+    color: var(--button-text);
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.button:hover {
+    filter: brightness(1.15);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+.project img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+.coming-soon {
+    border-style: dashed;
+}
+
+footer {
+    padding: 20px 16px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+}
+
+footer p {
+    margin: 4px 0;
+}
+
+/* ---------- Tablet: 772px and up ---------- */
+@media (min-width: 772px) {
+    .site-header {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 10px 32px;
+    }
+
+    main {
+        padding: 0 32px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero h1 {
+        font-size: 44px;
+    }
+}
+
+/* ---------- Desktop: 992px and up ---------- */
+@media (min-width: 992px) {
+    main {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    #skills .cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* ---------- Dark colour scheme ---------- */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #121417;
+        --text: #e8eaed;
+        --surface: #1e2227;
+        --border: #3a4048;
+        --accent: #8ab4f8;
+        --header-bg: #0a1626;
+        --button-text: #0a1626;
+    }
+}
